@@ -100,8 +100,8 @@ function commandField(field, value, onInput, panes) {
   if (field.kind === "dialogue") return dialogueField(value, onInput, panes);
   if (field.kind === "emote") return emoteField(value, onInput);
   if (field.kind === "music") {
-    // The game's tracks, plus the character's own uploaded one
-    const tracks = [...(eventCustomTrack ? [[eventCustomTrack, `Your track: ${eventCustomTrack}`]] : []), ...MUSIC.filter(([v]) => v !== "none")];
+    // The game's tracks, plus the character's own uploaded ones
+    const tracks = [...eventCustomTracks.map((id) => [id, `Your track: ${id}`]), ...MUSIC.filter(([v]) => v !== "none")];
     const select = choiceSelect(tracks, value, field.title);
     select.addEventListener("change", () => onInput(select.value));
     return select;
@@ -119,4 +119,49 @@ function commandField(field, value, onInput, panes) {
   if (field.narrow) node.classList.add("narrow");
   if (field.small) node.classList.add("small");
   return node;
+}
+
+// --- Show frame preview ---
+// Shows the sprite frame a "Show frame" command picks, in the preview pane. Only the new character ({name}) has a sprite sheet here.
+// `values` is the command's live [who, frame] list. Returns { button, refresh, open }; call refresh() whenever a value changes.
+function framePreview(values, panes) {
+  let box = null; // the pane's content while it is open
+  const button = actionButton("Preview", () => open(), { title: "Show this frame in the preview pane" });
+  const closed = () => {
+    box = null;
+    button.classList.remove("selected");
+  };
+  panes.push(closed);
+
+  async function refresh() {
+    if (!box) return;
+    const mine = box;
+    const [who, frame] = values;
+    const n = Number(frame);
+    if (who.trim() !== "{name}") return mine.replaceChildren(el("p", { className: "hint", textContent: `Only {name}, the new character, has a sprite sheet to show here. "${who}" isn't previewed.` }));
+    if (frame === "" || !Number.isInteger(n) || n < 0) return mine.replaceChildren(el("p", { className: "hint", textContent: "Type a frame number to see it." }));
+    let image;
+    try {
+      image = await loadImage(assetUrl("sprite"));
+    } catch {
+      if (box === mine) mine.replaceChildren(el("p", { className: "editor-message", textContent: "No sprite sheet uploaded yet (Assets tab)." }));
+      return;
+    }
+    if (box !== mine) return;
+    const columns = Math.max(1, Math.floor(image.width / SPRITE_W));
+    const total = columns * Math.floor(image.height / SPRITE_H);
+    if (n >= total) return mine.replaceChildren(el("p", { className: "hint", textContent: `Frame ${n} isn't in the sheet (0 to ${total - 1}).` }));
+    const canvas = el("canvas", { className: "preview-big" });
+    drawTile(canvas, image, (n % columns) * SPRITE_W, Math.floor(n / columns) * SPRITE_H, SPRITE_W, SPRITE_H, 8);
+    mine.replaceChildren(el("div", { className: "preview-stage" }, canvas, el("p", { className: "hint", textContent: `Frame ${n}` })));
+  }
+
+  function open() {
+    if (box) return;
+    box = el("div", { className: "preview-body centered" });
+    showInPane("Show frame", box, closed);
+    button.classList.add("selected");
+    refresh();
+  }
+  return { button, refresh, open };
 }

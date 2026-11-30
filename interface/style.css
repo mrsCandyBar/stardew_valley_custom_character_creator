@@ -54,7 +54,7 @@ main {
   right: 16px;
   bottom: 16px;
   z-index: 10;
-  max-width: 260px;
+  max-width: 420px;
   padding: 12px;
   text-align: right;
   background: var(--card);
@@ -278,6 +278,10 @@ pre {
 .asset-state { font-size: 0.9rem; color: var(--muted); }
 .asset-buttons { display: flex; gap: 8px; }
 .asset-buttons button { padding: 6px 14px; }
+.asset > .track-list { grid-column: 1 / -1; list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; }
+.track-list li { display: flex; align-items: center; gap: 8px; }
+.track-list .track-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.track-list button { padding: 4px 12px; }
 .preview { padding: 8px; background: #fff; border: 1px solid var(--border); border-radius: 4px; }
 .preview img { display: block; max-width: 100%; image-rendering: pixelated; } /* keep pixel art crisp */
 .preview audio { display: block; width: 100%; }

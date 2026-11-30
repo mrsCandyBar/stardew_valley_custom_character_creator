@@ -69,8 +69,8 @@ function setStatus(text, isError = false) {
   clearTimeout(statusTimer);
   status.textContent = text;
   status.classList.toggle("error", isError);
-  // Success messages fade away after 2 seconds; errors and the in-progress "Building..." stay until replaced
-  if (text && !isError && text !== "Building...") statusTimer = setTimeout(() => (status.textContent = ""), 2000);
+  // Success messages fade away after 2 seconds, the "Building..." message after 1; errors stay until replaced
+  if (text && !isError) statusTimer = setTimeout(() => (status.textContent = ""), text.startsWith("Building") ? 1000 : 2000);
 }
 
 async function api(url, options) {
@@ -157,7 +157,7 @@ form.addEventListener("submit", async (event) => {
   }
   buildButton.disabled = true;
   output.hidden = true;
-  setStatus("Building...");
+  setStatus(`Building ${folderSelect.value}...`);
   try {
     await saveEditors();
     const result = await postJson("/api/build", { folder: folderSelect.value, details: readDetails() });

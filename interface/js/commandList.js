@@ -285,6 +285,7 @@ function createCommandList(commands, forks, map, { nested = false, onChange = ()
           map.changed();
         });
       }
+      const frame = command.type === "showFrame" ? framePreview(values, panes) : null;
       const shown = def.fields
         .map((field, i) =>
           commandField(field, values[i], (value) => {
@@ -294,12 +295,17 @@ function createCommandList(commands, forks, map, { nested = false, onChange = ()
               exact.value = command.args;
               exact.classList.remove("invalid");
             }
+            frame?.refresh();
             map.changed();
           }, panes)
         )
         .filter((_, i) => !(def.hide || []).includes(i));
       first = shown.slice(0, def.inHead || 1);
       rest = shown.slice(def.inHead || 1);
+      if (frame) {
+        rest.push(frame.button);
+        shown[1]?.addEventListener("focus", frame.open);
+      }
       if (exact) rest.push(el("label", { className: "exact-label" }, el("span", { textContent: "Exact move" }), exact));
     }
 

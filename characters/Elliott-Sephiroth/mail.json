@@ -3,7 +3,7 @@
     {
       "id": "FirstLetter",
       "subject": "Lost and found",
-      "text": "@,\n\nWalking past your orchards today reminded me of a quiet village I once visited. It was called Banora—a small, unremarkable place known mostly for a peculiar variety of white apples that bloomed without regard for the seasons. The locals called them \"dumbapples.\"\n\nI never spent much time there myself, though two of my closest comrades called it home. They used to speak of those trees often, and of the juice the village exported. Watching you tend to your land here in the valley, I suppose I finally understand why they held onto those memories so tightly, even when our paths took us far away from anything so peaceful.\n\nI picked this up at the local market. It is no Banora White, of course, but it seemed fitting to share it with you.\n\nTake care of your farm.\n\n   -{newName}",
+      "text": "@,\n\nYour farm reminded me of a quiet village I once visited. It was called Banora—a small, unremarkable place known mostly for a peculiar variety of white apples that bloomed without regard for the seasons. The locals called them \"dumbapples.\"\n\nI picked this up at the local market. It is no Banora White, of course, but it seemed fitting to share it with you.\n\nTake care of your farm.\n   -{newName}",
       "items": [
         {
           "item": "613",
@@ -14,13 +14,13 @@
       "trigger": "DayStarted",
       "friendshipPoints": 750,
       "condition": "",
-      "delivery": "Today",
+      "delivery": "Now",
       "once": true
     },
     {
       "id": "SecondLetter",
       "subject": "Reflections of the past, carried in the waves",
-      "text": "@,\n\nThe sea breeze along the docks today reminded me of a distant land across the ocean—Wutai. Before the conflict, it was a place of quiet grace. I spent time there once, walking beneath the eaves of ancient pagodas and watching the locals tend to their traditions with a fierce, unyielding pride.\n\nThere was a rhythm to their culture that I found myself admiring, perhaps more than I should have. Yet, I was never meant to be a traveler there. My orders were clear, and the duties demanded of me stood in direct opposition to the peace I had found within their borders. When you are forged as a weapon, your own desires are the first thing you must learn to set aside.\n\nLiving here in Pelican Town, watching you build something rather than tear it down, has given me much to reflect on.\n\nI found this washed up near the tide pools this morning and thought of you.\n\n   -{newName}",
+      "text": "@,\n\n\nThe sea breeze along the docks today reminded me of a distant land across the ocean—It reminded me of a place called... Wutai. Before the war, it was a place of quiet grace. I spent time there once, walking beneath the eaves of ancient pagodas and watching the locals tend to their traditions with a fierce, unyielding pride.\n\n\nI found this washed up near the tide pools this morning and thought of you.\n\n   -{newName}",
       "items": [
         {
           "item": "815",
@@ -31,13 +31,13 @@
       "trigger": "DayStarted",
       "friendshipPoints": 250,
       "condition": "",
-      "delivery": "Today",
+      "delivery": "Now",
       "once": true
     },
     {
       "id": "ThirdLetter",
       "subject": "Alone in a big city",
-      "text": "@,\n\nWatching the quiet rhythm of life here in Pelican Town has had me thinking back to Midgar—a sprawling metropolis of steel, neon, and endless noise. At its center stood the Shinra Electric Power Company, an empire that claimed to bring progress to the world, though in truth, every gear it turned was purely to serve itself.\n\nPeople there moved constantly, mistaking busyness for purpose. For a time, I stood at the very pinnacle of that city. They knew my name, hailed me as a hero, and showered me with praise. Yet, the louder the cheers grew, the more hollow it all felt. It is a strange, isolating thing to stand in the middle of a crowded street, surrounded by millions, and realize you are entirely alone.\n\nI know you left a life in the city behind to come to this valley. \nDid you ever feel that same quiet emptiness amidst all the noise?\n\nI brewed a pot of this earlier, hoping to stave off the chill from the sea. \nPerhaps it will bring you some warmth during your work today.\n\n   -{newName}",
+      "text": "@,\n\nWatching the quiet rhythm of life here in Pelican Town has had me thinking back to Midgar—a sprawling metropolis of steel, neon, and endless noise. At its center stood the Shinra Electric Power Company, an empire that claimed to bring progress to the world, though in truth, every gear it turned was purely to serve itself.\n\n\nPeople there moved constantly, mistaking busy-ness for purpose. For a time, I stood at the very pinnacle of that city. They knew my name, hailed me as a hero, and showered me with praise. Yet, the louder the cheers grew, the more hollow it all felt. It is a strange, isolating thing to stand in the middle of a crowded street, surrounded by millions, and realize you are entirely alone.\n\n\nI know you left a life in the city behind to come to this valley. \nDid you ever feel that same quiet emptiness amidst all the noise?\n\n\nI brewed a pot of this earlier, hoping to stave off the chill from the sea. \nPerhaps it will bring you some warmth during your work today.\n\n\n   -{newName}",
       "items": [
         {
           "item": "395",
@@ -48,13 +48,13 @@
       "trigger": "DayStarted",
       "friendshipPoints": 1750,
       "condition": "",
-      "delivery": "Today",
+      "delivery": "Now",
       "once": true
     },
     {
       "id": "FourthLetter",
       "subject": "Flowers growing out of broken floorboards",
-      "text": "Dear @,\n\nI was walking near the forest edge earlier and noticed a patch of wildflowers pushing their way up through the cracks in the stone. It brought back a rare, quiet memory from my past.\n\nIn the middle of all the steel and grime of Midgar, there was an old, dilapidated church in the Sector 5 slums. The roof had long since caved in, yet somehow, vibrant yellow flowers grew right out of the broken floorboards. It made no sense—nothing should have been able to survive in a place so starved of sunlight and care. Yet, there they were, thriving anyway.\n\nI suppose I never had much reason to linger in places like that back then. Looking at your farm now, though, I find myself thinking about those flowers more often. You have a way of bringing warmth and life into places that seemed entirely barren.\n\nI picked these for you on my way back to the cabin. I... hope they brighten your farmhouse, even just a little.\n\n   -{newName}",
+      "text": "Dear @,\n\nI was walking near the forest edge earlier and noticed a patch of wildflowers pushing their way up through the cracks in the stone. It brought back a rare, quiet memory from my past.\n\n\nIn the middle of all the steel and grime of Midgar, there was an old, dilapidated church in the Sector 5 slums. The roof had long since caved in, yet somehow, vibrant yellow flowers grew right out of the broken floorboards. It made no sense—nothing should have been able to survive in a place so starved of sunlight and care. Yet, there they were, thriving anyway.\n\n\nI suppose I never had much reason to linger in places like that back then. Looking at your farm now, though, I find myself thinking about those flowers more often. You have a way of bringing warmth and life into places that seemed entirely barren.\n\n\nI picked these for you on my way back to the cabin. I... hope they brighten your farmhouse, even just a little.\n\n   -{newName}",
       "items": [
         {
           "item": "458",
@@ -65,13 +65,13 @@
       "trigger": "DayStarted",
       "friendshipPoints": 2250,
       "condition": "",
-      "delivery": "Today",
+      "delivery": "Now",
       "once": true
     },
     {
       "id": "FifthLetter",
       "subject": "Days gone by",
-      "text": "@,\n\nI stepped out onto the porch at dawn while you were still asleep, watching the mist rise over the fields. For most of my life, silence was simply a mirror—a quiet space where I was forced to confront my past, my purpose, and everything I had lost.\n\nLiving here with you has changed that. The quiet of this valley no longer feels like solitude, nor does it feel like a penance. Slowly, almost without me realizing it, self-reflection has given way to understanding. I no longer look at the world solely through the lens of what I was made to do, but through the life we are building together—season by season, day by day.\n\nYou have given me a peace I never thought was meant for someone like me, and I find myself grateful for every ordinary morning we share.\n\nI left a warm breakfast on the table for when you come back inside from your chores. Don't push yourself too hard today.\n\nYours,\n   -{newName}",
+      "text": "@,\n\n\nI stepped out onto the porch at dawn while you were still asleep, watching the mist rise over the fields. For most of my life, silence was simply a mirror—a quiet space where I was forced to confront my past, my purpose, and everything I had lost.\n\n\nLiving here with you has changed that. The quiet of this valley no longer feels like solitude, nor does it feel like a penance. Slowly, almost without me realizing it, self-reflection has given way to understanding. I no longer look at the world solely through the lens of what I was made to do, but through the life we are building together—season by season, day by day.\n\n\nYou have given me a peace I never thought was meant for someone like me, and I find myself grateful for every ordinary morning we share.\n\n\nI left a warm breakfast on the table for when you come back inside from your chores. Don't push yourself too hard today.\n\n\nYours,\n   -{newName}",
       "items": [
         {
           "item": "201",
@@ -81,8 +81,8 @@
       "money": 0,
       "trigger": "DayStarted",
       "friendshipPoints": 500,
-      "condition": "2750",
-      "delivery": "Today",
+      "condition": "",
+      "delivery": "Now",
       "once": true
     },
     {
@@ -99,7 +99,7 @@
       "trigger": "DayStarted",
       "friendshipPoints": 3000,
       "condition": "",
-      "delivery": "Today",
+      "delivery": "Now",
       "once": true
     },
     {
@@ -116,7 +116,7 @@
       "trigger": "DayStarted",
       "friendshipPoints": 3250,
       "condition": "",
-      "delivery": "Today",
+      "delivery": "Now",
       "once": true
     }
   ]

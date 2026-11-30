@@ -342,15 +342,15 @@
         },
         {
           "type": "playMusic",
-          "args": "crisis-core-theme-the-terrible-truth-takeharu-ishimoto"
+          "args": "Pal_WinterNocturneIce"
         },
         {
           "type": "pause",
-          "args": "300"
+          "args": "1000"
         },
         {
           "type": "repeat",
-          "times": 3,
+          "times": 5,
           "commands": [
             {
               "type": "showFrame",
@@ -358,15 +358,7 @@
             },
             {
               "type": "pause",
-              "args": "300"
-            },
-            {
-              "type": "showFrame",
-              "args": "{name} 26"
-            },
-            {
-              "type": "pause",
-              "args": "400"
+              "args": "1000"
             },
             {
               "type": "showFrame",
@@ -374,7 +366,7 @@
             },
             {
               "type": "pause",
-              "args": "1200"
+              "args": "400"
             },
             {
               "type": "showFrame",
@@ -382,77 +374,25 @@
             },
             {
               "type": "pause",
-              "args": "1000"
+              "args": "1300"
             }
           ]
         },
         {
-          "type": "repeat",
-          "times": 1,
-          "commands": [
-            {
-              "type": "showFrame",
-              "args": "{name} 25"
-            },
-            {
-              "type": "pause",
-              "args": "500"
-            },
-            {
-              "type": "showFrame",
-              "args": "{name} 26"
-            },
-            {
-              "type": "pause",
-              "args": "1000"
-            },
-            {
-              "type": "showFrame",
-              "args": "{name} 25"
-            },
-            {
-              "type": "pause",
-              "args": "2000"
-            }
-          ]
+          "type": "showFrame",
+          "args": "{name} 25"
         },
         {
-          "type": "repeat",
-          "times": 4,
-          "commands": [
-            {
-              "type": "showFrame",
-              "args": "{name} 26"
-            },
-            {
-              "type": "pause",
-              "args": "500"
-            },
-            {
-              "type": "showFrame",
-              "args": "{name} 27"
-            },
-            {
-              "type": "pause",
-              "args": "400"
-            },
-            {
-              "type": "showFrame",
-              "args": "{name} 25"
-            },
-            {
-              "type": "pause",
-              "args": "600"
-            },
-            {
-              "type": "showFrame",
-              "args": "{name} 27"
-            },
-            {
-              "type": "pause",
-              "args": "1000"
-            }
-          ]
+          "type": "pause",
+          "args": "1400"
+        },
+        {
+          "type": "showFrame",
+          "args": "{name} 27"
+        },
+        {
+          "type": "pause",
+          "args": "1400"
         },
         {
           "type": "repeat",
@@ -464,7 +404,7 @@
             },
             {
               "type": "pause",
-              "args": "1000"
+              "args": "1200"
             },
             {
               "type": "showFrame",
@@ -472,7 +412,7 @@
             },
             {
               "type": "pause",
-              "args": "1000"
+              "args": "700"
             },
             {
               "type": "showFrame",
@@ -480,15 +420,37 @@
             },
             {
               "type": "pause",
-              "args": "1000"
+              "args": "700"
             },
             {
               "type": "showFrame",
               "args": "{name} 27"
+            }
+          ]
+        },
+        {
+          "type": "pause",
+          "args": "1000"
+        },
+        {
+          "type": "repeat",
+          "times": 5,
+          "commands": [
+            {
+              "type": "showFrame",
+              "args": "{name} 25"
             },
             {
               "type": "pause",
-              "args": "1000"
+              "args": "1400"
+            },
+            {
+              "type": "showFrame",
+              "args": "{name} 24"
+            },
+            {
+              "type": "pause",
+              "args": "1400"
             }
           ]
         },
@@ -498,7 +460,7 @@
         },
         {
           "type": "speak",
-          "args": "{name} \"$7...You're still here...\""
+          "args": "{name} \"$0...You're still here...\""
         },
         {
           "type": "showFrame",
@@ -510,23 +472,31 @@
         },
         {
           "type": "speak",
-          "args": "{name} \"$7I've... done many 'things' in my former life... I've gained 'titles' because of those 'things'\""
+          "args": "{name} \"$0I've... done many 'things' in my former life... I've gained 'titles' because of those 'things'\""
         },
         {
           "type": "speak",
-          "args": "{name} \"$7A legend...\""
+          "args": "{name} \"$0A legend...\""
         },
         {
           "type": "speak",
-          "args": "{name} \"$7A hero...\""
+          "args": "{name} \"$2A hero...\""
+        },
+        {
+          "type": "pause",
+          "args": "500"
         },
         {
           "type": "speak",
-          "args": "{name} \"$7A monster...\""
+          "args": "{name} \"$2... A monster ...\""
         },
         {
           "type": "showFrame",
           "args": "{name} 26"
+        },
+        {
+          "type": "pause",
+          "args": "1000"
         },
         {
           "type": "speak",
@@ -534,7 +504,15 @@
         },
         {
           "type": "speak",
-          "args": "{name} \"Eventually I lost everyone I knew... Genesis... Angeal... they left first...\""
+          "args": "{name} \"Eventually... \""
+        },
+        {
+          "type": "speak",
+          "args": "{name} \"I lost... everyone I knew... Genesis... Angeal... \""
+        },
+        {
+          "type": "speak",
+          "args": "{name} \"they left first...\""
         },
         {
           "type": "pause",
@@ -566,7 +544,7 @@
         },
         {
           "type": "speak",
-          "args": "{name} \"$0without asking anything in return...\""
+          "args": "{name} \"$2without asking anything in return...\""
         },
         {
           "type": "pause",
@@ -574,11 +552,15 @@
         },
         {
           "type": "speak",
-          "args": "{name} \"$4I've learned... I don't need grand empires or legacy... I don't even want your gifts...\""
+          "args": "{name} \"$2I've learned... I don't need grand empires or legacy... I don't even want your gifts...\""
         },
         {
           "type": "speak",
-          "args": "{name} \"$4I just... I am just so tired of being alone...\""
+          "args": "{name} \"$4I just...\""
+        },
+        {
+          "type": "speak",
+          "args": "{name} \"$4I am just so tired of being alone...\""
         },
         {
           "type": "showFrame",
@@ -934,7 +916,7 @@
       "forkCommands": [
         {
           "type": "speak",
-          "args": "{name} \"$3I understand... and I am grateful to you {name}, you have allowed me to let go of who I was.\""
+          "args": "{name} \"$3I understand... and I am grateful to you {{playerName}}, you have allowed me to let go of who I was.\""
         },
         {
           "type": "speak",
@@ -946,11 +928,11 @@
         },
         {
           "type": "speak",
-          "args": "{name} \"$6I'm grateful to have you in my life {name}\""
+          "args": "{name} \"$6I'm grateful to have you in my life {{playerName}}\""
         },
         {
           "type": "emote",
-          "args": "{name} 34"
+          "args": "{name} 32"
         },
         {
           "type": "pause",
@@ -979,7 +961,7 @@
       "commands": [
         {
           "type": "playMusic",
-          "args": "crisis-core-theme-the-terrible-truth-takeharu-ishimoto"
+          "args": "Pal_WinterNocturneIce"
         },
         {
           "type": "pause",
@@ -1090,12 +1072,20 @@
           "args": "{name} \"But I don't want spend the days we have together worrying about things I cannot change at all.\""
         },
         {
+          "type": "stopMusic",
+          "args": ""
+        },
+        {
           "type": "move",
           "args": "{name} 0 -1 0"
         },
         {
           "type": "showFrame",
           "args": "{name} 10"
+        },
+        {
+          "type": "playMusic",
+          "args": "Pal_WinterWindStill"
         },
         {
           "type": "speak",

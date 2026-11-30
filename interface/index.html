@@ -83,7 +83,7 @@
 
       <section class="panel" role="tabpanel" id="panel-assets" data-panel="assets" aria-labelledby="tab-assets" hidden>
         <h2>Assets</h2>
-        <p class="hint">Choosing a file uploads it straight into this character's <code>assets/</code> folder, replacing the old one.</p>
+        <p class="hint">Choosing a file uploads it straight into this character's <code>assets/</code> folder, replacing the old one (music tracks are added to the list).</p>
 
         <div class="asset" data-kind="portrait" data-accept="image/png">
           <span class="asset-label">Portraits</span>
@@ -101,12 +101,13 @@
           <input type="file" accept=".png,image/png" hidden>
         </div>
 
-        <div class="asset" data-kind="music" data-accept="audio/ogg">
+        <div class="asset" id="music-asset">
           <span class="asset-label">Music</span>
           <span class="asset-state"></span>
-          <span class="asset-buttons"><button type="button" class="secondary upload">Upload</button><button type="button" class="secondary view">Play</button></span>
-          <small>OGG track, saved under its own name and recorded in <code>music.json</code>.</small>
-          <input type="file" accept=".ogg,audio/ogg" hidden>
+          <span class="asset-buttons"><button type="button" class="secondary upload">Add tracks</button></span>
+          <small>OGG tracks (pick as many as you like), each saved under its own name and recorded in <code>music.json</code>.</small>
+          <input type="file" accept=".ogg,audio/ogg" multiple hidden>
+          <ul class="track-list"></ul>
         </div>
       </section>
 
@@ -139,15 +140,14 @@
         data-hint="Saved to mail.json. Each letter is sent to the player by a trigger: when a day starts or ends, once the friendship points (250 per heart) and any extra condition are met. It can have items or money attached. Use @ for the player's name and {newName} for the new character's name."></section>
       </div>
 
-      <div class="actions">
-        <button type="submit" id="build">Build &amp; open dist folder</button>
-      </div>
       <pre id="output" hidden></pre>
 
       <div class="save-bar">
-        <p>Saving writes your changes to this character's config file, so you don't lose your data.</p>
         <p id="status" role="status"></p>
-        <button type="button" id="save">Save</button>
+        <div class="actions">
+          <button type="submit" id="build">Build &amp; open dist folder</button>
+          <button type="button" id="save">Save</button>
+        </div>
       </div>
     </form>
   </main>

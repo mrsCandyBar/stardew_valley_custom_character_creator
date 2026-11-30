@@ -9,7 +9,7 @@
       "trigger": "DayStarted",
       "friendshipPoints": 500,
       "condition": "",
-      "delivery": "Today",
+      "delivery": "Now",
       "once": true
     }
   ]

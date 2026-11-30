@@ -27,7 +27,7 @@ Run `node server.js` and open http://localhost:3000 for a form that edits a char
 - **Build & open dist folder** saves, runs `build.js` and opens the built folder.
 - **New character** asks for the character being replaced and the new name, then copies [templates/character/](templates/character/) into `characters/<Replacing>-<NewName>` with the names filled in. The template uses placeholder text, and its `assets/` folder starts empty, so add `custom_sprites.png` and `custom_portraits.png`.
 
-- **Assets** lets you upload the portraits (`custom_portraits.png`), sprites (`custom_sprites.png`) and a music track (`.ogg`) into the selected character's `assets/` folder, replacing the old file. **View** shows the image, or **Play** plays the track. The music file name is stored in the character's `music.json`, which `musicChange.js` reads; with no track set there is no music change.
+- **Assets** lets you upload the portraits (`custom_portraits.png`), sprites (`custom_sprites.png`) and any number of music tracks (`.ogg`) into the selected character's `assets/` folder, replacing the old file. **View** shows the image, or **Play** plays the track. The music file names are stored in the character's `music.json` (`{ "files": [...] }`), which `musicChange.js` reads; each track can be played or removed from the list, and with none there is no music change.
 
 - **Dialogue** and **Marriage dialogue** list every entry as a card. Under *Day dialogue*, add a day (Mon to Sun) with an optional heart count (1 to 14), which makes keys like `Sun` or `Sun4`. Under *Other dialogue*, add any key, e.g. `Introduction` or `FlowerDance_Decline`. Each line you type in a card is one `#` section. Save writes `dialogue.json` and `marriageDialogue.json`.
 
@@ -52,7 +52,7 @@ characters/Elliott-Sephiroth/
   changes.js      collects the changes for content.json
   changes/        one file per change
   assets/         the character's images and music
-  music.json      file name of the custom music track (blank for none)
+  music.json      file names of the custom music tracks (empty list for none)
 ```
 
 To add a character, copy an existing folder, edit its files, and run the build with `--folder` pointing at it. The folder doesn't need to be inside this project.
@@ -94,7 +94,7 @@ Stardew packs many values into one long string separated by a character (`/` for
 | `eventChange.js` | `Data/Events/ArchaeologyHouse`, `ElliottHouse`, `Beach`, `Farm` | Reads `events.json`, joining each event's commands with `/` and grouping events by location. |
 | `mailChange.js` | `Data/Mail`, `Data/TriggerActions` | Reads `mail.json`: writes each letter to `Data/Mail` and adds a trigger action that sends it. Adds nothing when there are no letters. |
 | `scheduleChange.js` | `Characters/schedules/<SDV_Name>` | Reads `schedule.json`, joining each schedule's stops with `/`. Not tested in-game yet, and currently commented out in `changes.js` (it was reported as an infinite loop). |
-| `musicChange.js` | `Data/AudioChanges` | Custom music track. |
+| `musicChange.js` | `Data/AudioChanges` | Custom music tracks. |
 
 ### Dialogue data
 

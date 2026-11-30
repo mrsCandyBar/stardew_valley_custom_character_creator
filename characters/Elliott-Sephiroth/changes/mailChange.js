@@ -16,7 +16,7 @@ function toLetter({ subject, text, items = [], money = 0 }) {
   const attachments = [];
   if (items.length) attachments.push(`%item object ${items.map(({ item, count }) => `${item} ${count}`).join(" ")} %%`);
   if (money > 0) attachments.push(`%item money ${money} ${money} %%`);
-  const body = fill(text).replace(/\s*\r?\n/g, "^");
+  const body = fill(text).replace(/[ \t]*\r?\n[ \t]*/g, "^");
   return `${[body, ...attachments].join(" ")}[#]${fill(subject)}`;
 }
 

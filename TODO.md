@@ -12,8 +12,6 @@ Update BG core dialogue for wedding and theatre
 TownsFolk and secret notes
 Spouse Room
 
-• Proposal (Data/EngagementDialogue): Contains Elliott0 and Elliott1—the lines he speaks right after you hand him the Mermaid's Pendant and during the three days leading up to the wedding.
-• Custom generic lines (Strings/StringsFromCSFiles & Data/ExtraDialogue): Things like receiving a Stardrop from your spouse, reacting to a birthday gift, or commenting when you rummage through a trash can pull from these files. (In Stardew Valley 1.6, you can override many of these per-NPC directly inside Characters/Dialogue/Elliott using keys listed on the Stardew Valley Wiki Dialogue page.)
 • Speech bubbles (Strings/SpeechBubbles): The tiny overhead text pop-ups that appear automatically when he walks past certain spots or enters buildings (for example, greeting Gus at the Saloon or walking on the beach).
 • Quests & Special Orders (Data/Quests & Data/SpecialOrders): Elliott has a couple of Help Wanted delivery quests and a bulletin board Special Order (or dialogue reacting to completed orders) that reference his name and personality.
 • Cabin inspection text (Strings/StringsFromCSFiles): Clicking on the piano, desk, or bookshelves inside his beach cabin triggers text boxes describing Elliott's writing and belongings.
@@ -32,3 +30,5 @@ done:
       RejectMermaidPendant (not ready to marry), 
       GiveBirth, 
       and Spouse_MonstersInHouse (if Wilderness farm monsters are toggled on).
+
+• Proposal (Data/EngagementDialogue): Contains Elliott0 and Elliott1—the lines he speaks right after you hand him the Mermaid's Pendant and during the three days leading up to the wedding.

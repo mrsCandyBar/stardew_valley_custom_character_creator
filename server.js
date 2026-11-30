@@ -82,19 +82,27 @@ function characterDir(folder) {
   return listCharacters().includes(clean) ? path.resolve(ROOT, clean) : null;
 }
 
-function readMusicFile(dir) {
+// music.json is { files: [...] }. The older { file: "x.ogg" } form is still read.
+function readMusicFiles(dir) {
   try {
-    return String(JSON.parse(fs.readFileSync(path.join(dir, "music.json"), "utf8")).file || "");
+    const json = JSON.parse(fs.readFileSync(path.join(dir, "music.json"), "utf8"));
+    const list = Array.isArray(json.files) ? json.files : json.file ? [json.file] : [];
+    return list.map((name) => path.basename(String(name))).filter(Boolean);
   } catch {
-    return "";
+    return [];
   }
 }
 
-function assetFile(dir, kind) {
+function writeMusicFiles(dir, files) {
+  fs.writeFileSync(path.join(dir, "music.json"), JSON.stringify({ files }, null, 2) + "\n");
+}
+
+// The file for one asset. For music, `name` picks one of the uploaded tracks.
+function assetFile(dir, kind, name) {
   const asset = ASSETS[kind];
   if (!asset) return null;
-  const name = kind === "music" ? readMusicFile(dir) : asset.file;
-  return name ? path.join(dir, "assets", name) : null;
+  if (kind === "music") return readMusicFiles(dir).includes(name) ? path.join(dir, "assets", name) : null;
+  return path.join(dir, "assets", asset.file);
 }
 
 // Keyed lists: { entries: [{ key, lines: [...] }] }. Marriage keys may contain "{name}", schedule keys a ":" (spring:1).
@@ -219,7 +227,7 @@ function cleanEvents(body) {
 // Mail: { mail: [{ id, subject, text, items: [{ item, count }], money, trigger, friendshipPoints, condition, delivery, once }] }
 // The letter is built as "<text> %item ... %%[#]<subject>", so none of those markers may appear in the text itself.
 const MAIL_TRIGGERS = ["DayStarted", "DayEnding"];
-const MAIL_DELIVERY = ["Today", "Tomorrow"];
+const MAIL_DELIVERY = ["Now", "Tomorrow"];
 
 function cleanMail(body) {
   if (!Array.isArray(body)) throw new Error("Expected a list of letters.");
@@ -254,7 +262,7 @@ function cleanMail(body) {
 
     const trigger = String(letter.trigger ?? "DayStarted");
     if (!MAIL_TRIGGERS.includes(trigger)) throw new Error(`${label}: the trigger must be ${MAIL_TRIGGERS.join(" or ")}.`);
-    const delivery = String(letter.delivery ?? "Today");
+    const delivery = String(letter.delivery === "Today" ? "Now" : letter.delivery ?? "Now");
     if (!MAIL_DELIVERY.includes(delivery)) throw new Error(`${label}: the delivery must be ${MAIL_DELIVERY.join(" or ")}.`);
     const friendshipPoints = Math.floor(Number(letter.friendshipPoints) || 0);
     if (friendshipPoints < 0 || friendshipPoints > 3500) throw new Error(`${label}: the friendship points must be 0 to 3500.`);
@@ -418,10 +426,11 @@ async function handleApi(req, res, url) {
     const dir = characterDir(url.searchParams.get("folder"));
     if (!dir) return send(res, 404, { error: "Unknown character folder" });
     const out = {};
-    for (const kind of Object.keys(ASSETS)) {
+    for (const kind of ["portrait", "sprite"]) {
       const file = assetFile(dir, kind);
-      out[kind] = { exists: !!file && fs.existsSync(file), name: file ? path.basename(file) : "" };
+      out[kind] = { exists: fs.existsSync(file), name: path.basename(file) };
     }
+    out.music = { files: readMusicFiles(dir).filter((name) => fs.existsSync(path.join(dir, "assets", name))) };
     return send(res, 200, out);
   }
 
@@ -429,7 +438,7 @@ async function handleApi(req, res, url) {
   if (req.method === "GET" && url.pathname === "/api/asset") {
     const dir = characterDir(url.searchParams.get("folder"));
     const kind = url.searchParams.get("kind");
-    const file = dir && assetFile(dir, kind);
+    const file = dir && assetFile(dir, kind, url.searchParams.get("name"));
     if (!file || !fs.existsSync(file)) return send(res, 404, { error: "No file uploaded yet" });
     res.writeHead(200, { "Content-Type": ASSETS[kind].type, "Cache-Control": "no-store" });
     return res.end(fs.readFileSync(file));
@@ -458,8 +467,21 @@ async function handleApi(req, res, url) {
 
     fs.mkdirSync(path.join(dir, "assets"), { recursive: true });
     fs.writeFileSync(path.join(dir, "assets", name), data);
-    if (kind === "music") fs.writeFileSync(path.join(dir, "music.json"), JSON.stringify({ file: name }, null, 2) + "\n");
+    if (kind === "music") {
+      const files = readMusicFiles(dir);
+      if (!files.includes(name)) writeMusicFiles(dir, [...files, name]);
+    }
     return send(res, 200, { saved: `assets/${name}`, name });
+  }
+
+  // Removes one uploaded music track and its entry in music.json.
+  if (req.method === "DELETE" && url.pathname === "/api/asset") {
+    const dir = characterDir(url.searchParams.get("folder"));
+    const name = String(url.searchParams.get("name") || "");
+    if (!dir || url.searchParams.get("kind") !== "music" || !readMusicFiles(dir).includes(name)) return send(res, 404, { error: "No such track" });
+    writeMusicFiles(dir, readMusicFiles(dir).filter((f) => f !== name));
+    fs.rmSync(path.join(dir, "assets", name), { force: true });
+    return send(res, 200, { ok: true });
   }
 
   if (req.method === "GET" && url.pathname === "/api/characters") {

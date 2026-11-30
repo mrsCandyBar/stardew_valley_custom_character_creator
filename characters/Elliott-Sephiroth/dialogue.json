@@ -361,30 +361,6 @@
       ]
     },
     {
-      "key": "AcceptGift",
-      "lines": [
-        "$3Are you... sure?"
-      ]
-    },
-    {
-      "key": "AcceptGift_Positive",
-      "lines": [
-        "$3Really? Are you... sure?"
-      ]
-    },
-    {
-      "key": "AcceptGift_Neutral",
-      "lines": [
-        "$1Thank you, this is nice"
-      ]
-    },
-    {
-      "key": "AcceptGift_Negative",
-      "lines": [
-        "$8... this is... interesting?"
-      ]
-    },
-    {
       "key": "AcceptBirthdayGift_Positive",
       "lines": [
         "$8You remembered the date... and went out of your way to find something this... precious. Thank you, {{playerName}}. A rare gesture of goodwill—and one I will not soon forget."
@@ -993,13 +969,16 @@
     {
       "key": "AcceptBouquet",
       "lines": [
-        "$1Flowers... A fragile gesture, yet I find myself unwilling to turn it away. Very well, {{playerName}}. Let us see where this path leads."
+        "$8A bouquet... for me?",
+        "$6...Forgive me, {{playerName}}. For a moment, I scarcely trusted my own eyes. I have spent so long believing a man with my past had forfeited the right to be loved.",
+        "$4If you are truly willing to place your heart in my hands...",
+        "$3I swear upon everything I am—I will spend every remaining day proving worthy of that trust."
       ]
     },
     {
       "key": "RejectBouquet",
       "lines": [
-        "Do not mistake patience for affection, {{playerName}}. We are not close enough for this..."
+        "$1The flowers are lovely, {{playerName}}, and I am honored by the sentiment... But, I am still learning how to walk this new path. Let us take our time and get to know one another better first."
       ]
     },
     {
@@ -1011,7 +990,9 @@
     {
       "key": "RejectMermaidPendant",
       "lines": [
-        "Marriage is not a vow to be spoken lightly. When the time is right, you will know—that time is not now."
+        "$3A Mermaid's Pendant... I understand what this symbol means in the valley, {{playerName}}.",
+        "$2Such a promise should never be made lightly—especially by a man still mending his own past. ",
+        "$1Give us a little more time together first."
       ]
     },
     {
@@ -1024,6 +1005,24 @@
       "key": "Spouse_MonstersInHouse",
       "lines": [
         "$7Creatures inside these walls? Stay behind me, {{playerName}}—they will not survive a single strike."
+      ]
+    },
+    {
+      "key": "AcceptMermaidPendant",
+      "lines": [
+        "$6The Mermaid's Pendant... You wish to bind your life to mine?",
+        "$4Once... I stood at the edge of ruin believing nothing in this world could ever redeem me. Then I fell into this valley, and found... you. ",
+        "$8or rather... 'you' found me, and kept finding me for days, weeks and... now you... you give me... this...",
+        "$3Yes, {{playerName}}. With every piece of my heart and soul—I will marry you."
+      ]
+    },
+    {
+      "key": "engaged_Sephiroth",
+      "lines": [
+        "$1I caught myself looking down at the pendant in my palm a dozen times today, simply to be certain I did not dream yesterday.",
+        "$3Three days until we stand before the town together...",
+        "$8For the first time in my life, {{playerName}}, I find myself counting the hours -not out of impatience for battle... ",
+        "$6-but for the pure, quiet joy of spending forever with you."
       ]
     }
   ]

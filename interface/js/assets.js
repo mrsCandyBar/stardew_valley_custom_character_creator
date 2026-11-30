@@ -2,11 +2,13 @@
 // Loaded as a plain script (see index.html): it shares globals with the other files in this folder.
 
 // --- Assets: portrait, sprite and music uploads ---
-const assetRows = [...document.querySelectorAll(".asset")];
+const assetRows = [...document.querySelectorAll(".asset[data-kind]")]; // portraits and sprites; music has its own list below
+const musicRow = document.getElementById("music-asset");
+const trackList = musicRow.querySelector(".track-list");
 
-function assetUrl(kind) {
+function assetUrl(kind, name = "") {
   // The timestamp stops the browser showing an old copy after a re-upload.
-  return `/api/asset?folder=${encodeURIComponent(folderSelect.value)}&kind=${kind}&t=${Date.now()}`;
+  return `/api/asset?folder=${encodeURIComponent(folderSelect.value)}&kind=${kind}${name ? `&name=${encodeURIComponent(name)}` : ""}&t=${Date.now()}`;
 }
 
 // Previews are view-only: nothing here changes the files. Portraits show each face, sprites play the in-game animations.
@@ -149,7 +151,7 @@ function spritePreview(image) {
   return el("div", { className: "preview-body" }, el("div", { className: "preview-stage" }, stage, caption), el("div", { className: "asset-buttons wrap" }, ...buttons), el("div", { className: "asset-buttons wrap" }, ...actionButtons), customRow, grid);
 }
 
-const PREVIEW_TITLES = { portrait: "Portraits", sprite: "Sprites", music: "Music" };
+const PREVIEW_TITLES = { portrait: "Portraits", sprite: "Sprites" };
 
 // Asset previews open in the preview pane. The pane calls row.close when something else replaces them.
 async function showPreview(row) {
@@ -157,19 +159,12 @@ async function showPreview(row) {
   const preview = el("div", { className: "preview" });
   row.preview = preview;
   row.close = () => {
-    preview.querySelector("audio")?.pause();
     stopTimers.splice(0).forEach((stop) => stop());
     row.preview = null;
     row.querySelector(".view").classList.remove("selected");
   };
   showInPane(PREVIEW_TITLES[kind], preview, row.close);
   row.querySelector(".view").classList.add("selected");
-  if (kind === "music") {
-    const audio = el("audio", { controls: true, src: assetUrl(kind) });
-    preview.replaceChildren(audio);
-    audio.play().catch(() => {}); // fine if the browser blocks autoplay; the controls still work
-    return;
-  }
   preview.replaceChildren(el("p", { className: "hint", textContent: "Loading..." }));
   try {
     const image = await loadImage(assetUrl(kind));
@@ -191,6 +186,75 @@ function setAssetState(row, text, isError = false) {
   state.classList.toggle("error", isError);
 }
 
+// --- Music: any number of tracks, each with Play and Remove ---
+let playingTrack = null; // the track name open in the preview pane
+
+function closeTrackPreview() {
+  if (playingTrack !== null) clearPane(musicRow.close);
+}
+musicRow.close = () => {
+  document.querySelector("#preview-content audio")?.pause();
+  playingTrack = null;
+  trackList.querySelectorAll(".selected").forEach((b) => b.classList.remove("selected"));
+};
+
+function playTrack(name, button) {
+  const audio = el("audio", { controls: true, src: assetUrl("music", name) });
+  showInPane(`Music: ${name}`, el("div", { className: "preview" }, audio), musicRow.close);
+  playingTrack = name;
+  button.classList.add("selected");
+  audio.play().catch(() => {}); // fine if the browser blocks autoplay; the controls still work
+}
+
+function drawTracks(files) {
+  closeTrackPreview();
+  trackList.replaceChildren(
+    ...files.map((name) => {
+      const play = el("button", { type: "button", className: "secondary", textContent: "Play", title: `Play ${name}` });
+      play.addEventListener("click", () => (playingTrack === name ? closeTrackPreview() : playTrack(name, play)));
+      const remove = el("button", { type: "button", className: "secondary", textContent: "Remove", title: `Delete ${name} from this character` });
+      remove.addEventListener("click", async () => {
+        if (!confirm(`Remove ${name}? The file is deleted from this character's assets folder.`)) return;
+        try {
+          const res = await fetch(`/api/asset?folder=${encodeURIComponent(folderSelect.value)}&kind=music&name=${encodeURIComponent(name)}`, { method: "DELETE" });
+          if (!res.ok) throw new Error((await res.json()).error || "Couldn't remove it");
+          await loadAssets();
+        } catch (err) {
+          setAssetState(musicRow, err.message, true);
+        }
+      });
+      return el("li", {}, el("span", { className: "track-name", textContent: name, title: name }), play, remove);
+    })
+  );
+  setAssetState(musicRow, files.length ? `${files.length} track${files.length === 1 ? "" : "s"}` : "Nothing uploaded yet.");
+}
+
+{
+  const input = musicRow.querySelector("input[type=file]");
+  musicRow.querySelector(".upload").addEventListener("click", () => input.click());
+  input.addEventListener("change", async () => {
+    const picked = [...input.files];
+    if (!picked.length) return;
+    const failures = [];
+    for (const [i, file] of picked.entries()) {
+      setAssetState(musicRow, `Uploading ${i + 1} of ${picked.length}...`);
+      try {
+        const res = await fetch(`/api/asset?folder=${encodeURIComponent(folderSelect.value)}&kind=music&name=${encodeURIComponent(file.name)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/octet-stream" },
+          body: file,
+        });
+        if (!res.ok) throw new Error((await res.json()).error || "Upload failed");
+      } catch (err) {
+        failures.push(`${file.name}: ${err.message}`);
+      }
+    }
+    input.value = "";
+    await loadAssets();
+    if (failures.length) setAssetState(musicRow, failures.join(" "), true);
+  });
+}
+
 async function loadAssets() {
   let assets;
   try {
@@ -198,6 +262,7 @@ async function loadAssets() {
   } catch (err) {
     assets = {};
   }
+  drawTracks(assets.music?.files || []);
   for (const row of assetRows) {
     hidePreview(row);
     const asset = assets[row.dataset.kind] || {};

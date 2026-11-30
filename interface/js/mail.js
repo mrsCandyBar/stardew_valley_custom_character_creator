@@ -5,7 +5,7 @@
 // A letter is { id, subject, text, items: [{ item, count }], money, trigger, friendshipPoints, condition, delivery, once }.
 // The build writes it to Data/Mail and adds a trigger action (Data/TriggerActions) that sends it.
 const MAIL_TRIGGERS = [["DayStarted", "When a day starts"], ["DayEnding", "When a day ends"]];
-const MAIL_DELIVERY = [["Today", "In today's mailbox"], ["Tomorrow", "In tomorrow's mailbox"]];
+const MAIL_DELIVERY = [["Now", "In today's mailbox"], ["Tomorrow", "In tomorrow's mailbox"]];
 
 // The letter the way the game shows it: the text, the gifts that come with it, and the subject as the title
 function letterPreview(letter, items) {
@@ -131,7 +131,7 @@ function createMailEditor(section) {
     if (!/^\w{1,60}$/.test(id)) return showMessage("Give the letter an ID (letters, numbers and _ only).");
     if (mail.some((l) => l.id === id)) return showMessage(`${id} already exists.`);
     showMessage("");
-    mail.push({ id, subject: "", text: "Dear @,\n\n   -{newName}", items: [], money: 0, trigger: "DayStarted", friendshipPoints: 500, condition: "", delivery: "Today", once: true, open: true });
+    mail.push({ id, subject: "", text: "Dear @,\n\n   -{newName}", items: [], money: 0, trigger: "DayStarted", friendshipPoints: 500, condition: "", delivery: "Now", once: true, open: true });
     addId.value = "";
     render();
   });

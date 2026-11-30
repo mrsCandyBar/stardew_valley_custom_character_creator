@@ -1,12 +1,12 @@
 // Events tab.
 // Loaded as a plain script (see index.html): it shares globals with the other files in this folder.
 
-let eventCustomTrack = ""; // the id of the character's uploaded track, for the Play music command's dropdown
+let eventCustomTracks = []; // the ids of the character's uploaded tracks, for the music dropdowns
 
 function createEventsEditor(section) {
   const { title, hint } = section.dataset;
   let events = [];
-  let customTrack = ""; // the id of the character's uploaded track, if there is one
+  let customTracks = []; // the ids of the character's uploaded tracks
   let loaded = false;
   let disableDefaults = true; // true: only this character's events; false: blended with the game's own events
 
@@ -109,7 +109,7 @@ function createEventsEditor(section) {
 
     // Music: a dropdown of the known tracks, or "Other" to type one
     const musicBox = el("div", { className: "music-row" });
-    const choices = [...(customTrack ? [[customTrack, `Your track: ${customTrack}`]] : []), ...MUSIC];
+    const choices = [...customTracks.map((id) => [id, `Your track: ${id}`]), ...MUSIC];
     const known = choices.some(([v]) => v === event.music);
     const musicSelect = choiceSelect([...choices, [OTHER_CHOICE, "Other (type a track name)..."]], known ? event.music : OTHER_CHOICE, "Starting music");
     const musicCustom = el("input", { value: known ? "" : event.music, placeholder: "Track name", title: "Track name", hidden: known });
@@ -243,11 +243,11 @@ function createEventsEditor(section) {
       }
       try {
         const music = (await api(`/api/assets?folder=${encodeURIComponent(folder)}`)).music;
-        customTrack = music.exists ? music.name.replace(/\.[^.]+$/, "") : "";
-        eventCustomTrack = customTrack;
+        customTracks = music.files.map((name) => name.replace(/\.[^.]+$/, ""));
+        eventCustomTracks = customTracks;
       } catch {
-        customTrack = "";
-        eventCustomTrack = "";
+        customTracks = [];
+        eventCustomTracks = [];
       }
       addRow.hidden = !loaded;
       defaultsRow.hidden = !loaded;

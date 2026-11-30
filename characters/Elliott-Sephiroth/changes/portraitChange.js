@@ -2,7 +2,7 @@ const { SDV_Name } = require("../modDetails");
 
 // --- Custom character portrait (Portraits/<SDV_Name>) ---
 const portraitTarget = `Portraits/${SDV_Name}`;
-const portraitFromFile = "assets/custom_portraits_v2.png";
+const portraitFromFile = "assets/custom_portraits.png";
 
 const portraitChange = {
   Action: "Load",

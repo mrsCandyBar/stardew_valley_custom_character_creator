@@ -28,7 +28,10 @@
       "279",
       "591",
       "340",
-      "72"
+      "72",
+      "613",
+      "614",
+      "60"
     ],
     "likes": [
       "335",
@@ -76,7 +79,7 @@
     },
     {
       "item": "170",
-      "face": "$4",
+      "face": "$6",
       "text": "I would've loved to have smashed a pair of glasses like these... on a certain scientist's face... while he wore them... Thanks"
     },
     {
@@ -146,8 +149,18 @@
     },
     {
       "item": "614",
-      "face": "$0",
+      "face": "$1",
       "text": "A peculiar brew. The aroma is faint, yet unmistakable... Very well. I will accept it."
+    },
+    {
+      "item": "613",
+      "face": "$3",
+      "text": "I had good friends who used to live in a quiet town whose sole export items were apples... thank you {{playerName}}"
+    },
+    {
+      "item": "60",
+      "face": "$1",
+      "text": "(He smirks) {{playerName}}, see something you like perhaps?"
     }
   ]
 }
