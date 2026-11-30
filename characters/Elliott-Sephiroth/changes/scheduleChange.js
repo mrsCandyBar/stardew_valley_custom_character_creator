@@ -10,12 +10,17 @@ const scheduleTarget = `Characters/schedules/${SDV_Name}`;
 
 const { entries } = require("../schedule.json");
 
+// The interface writes a day of a season as spring:1, but the game wants spring_1.
+// Rain keys are lowercase in the game (rain, rain2), and lookup is case-sensitive.
+const gameKey = (key) => key.replace(":", "_").replace(/^Rain/, "rain");
+
 const scheduleEntries = {};
 for (const { key, lines } of entries) {
-  if (key in scheduleEntries) {
+  const target = gameKey(key);
+  if (target in scheduleEntries) {
     throw new Error(`Duplicate schedule key: ${key}`);
   }
-  scheduleEntries[key] = lines.join("/");
+  scheduleEntries[target] = lines.join("/");
 }
 
 const scheduleChange = {

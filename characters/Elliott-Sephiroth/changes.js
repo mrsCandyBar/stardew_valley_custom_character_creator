@@ -19,7 +19,7 @@ const changes = [
     giftTastesChange,
     dialogueChange,
     marriageDialogueChange,
-    // scheduleChange, // off for now: it was reported as an infinite loop, to be investigated
+    // scheduleChange, // off for now: still not working in-game, to be investigated
     ...eventChanges,
     ...mailChanges,
     ...festivalChanges,

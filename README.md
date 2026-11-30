@@ -93,7 +93,7 @@ Stardew packs many values into one long string separated by a character (`/` for
 | `marriageDialogueChange.js` | `Characters/Dialogue/MarriageDialogue` | Reads `marriageDialogue.json`, joining each entry's lines with `#`. `{name}` in a key becomes `SDV_Name`. |
 | `eventChange.js` | `Data/Events/ArchaeologyHouse`, `ElliottHouse`, `Beach`, `Farm` | Reads `events.json`, joining each event's commands with `/` and grouping events by location. |
 | `mailChange.js` | `Data/Mail`, `Data/TriggerActions` | Reads `mail.json`: writes each letter to `Data/Mail` and adds a trigger action that sends it. Adds nothing when there are no letters. |
-| `scheduleChange.js` | `Characters/schedules/<SDV_Name>` | Reads `schedule.json`, joining each schedule's stops with `/`. Not tested in-game yet, and currently commented out in `changes.js` (it was reported as an infinite loop). |
+| `scheduleChange.js` | `Characters/schedules/<SDV_Name>` | Reads `schedule.json`, joining each schedule's stops with `/`. Not tested in-game yet. Keys are converted for the game (`spring:1` becomes `spring_1`, `Rain` becomes `rain`). |
 | `musicChange.js` | `Data/AudioChanges` | Custom music tracks. |
 
 ### Dialogue data
