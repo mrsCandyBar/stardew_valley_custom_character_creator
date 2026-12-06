@@ -46,12 +46,28 @@ for (const letter of mail) {
   actionEntries[key] = toAction(letter);
 }
 
-// Nothing is added when there are no letters
-const mailChanges = mail.length
-  ? [
-      { Action: "EditData", Target: "Data/Mail", Entries: mailEntries },
-      { Action: "EditData", Target: "Data/TriggerActions", Entries: actionEntries },
-    ]
-  : [];
+// The original Elliott letters that are switched off by removing the triggers that send them:
+// the "my novel is finished" reading invite, the "meet me at the docks" boat note, and the six letters he writes from his book tour.
+const removedOriginalTriggers = [
+  "Mail_Elliott_8heart",
+  "Mail_Elliott_10heart",
+  ...[1, 2, 3, 4, 5, 6].map((n) => `Mail_Elliott_Tour${n}`),
+];
+const removeOriginalMail = {
+  Action: "EditData",
+  Target: "Data/TriggerActions",
+  Entries: Object.fromEntries(removedOriginalTriggers.map((id) => [id, null])),
+};
+
+// Our letters are only added when there are some, but the original ones are always removed
+const mailChanges = [
+  ...(mail.length
+    ? [
+        { Action: "EditData", Target: "Data/Mail", Entries: mailEntries },
+        { Action: "EditData", Target: "Data/TriggerActions", Entries: actionEntries },
+      ]
+    : []),
+  removeOriginalMail,
+];
 
 module.exports = { mailChanges };

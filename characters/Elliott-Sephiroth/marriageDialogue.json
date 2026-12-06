@@ -150,10 +150,10 @@
     {
       "key": "Indoor_Night_1",
       "lines": [
-        "$1...I'll imagine we fell in love. I'll nap under moonlight skies with you...",
-        "$3...I think I'll picture us, you with the waves. The ocean's colors on your face...",
-        "$4...I'll leave my heart with your air. So let me fly with you...",
-        "$4...Will you be forever with me?... (He keeps singing 'Blue' by Yung Kai)"
+        "$1♫ ...I'll imagine we fell in love. I'll nap under moonlight skies with you...",
+        "$3♫ ...I think I'll picture us, you with the waves. The ocean's colors on your face...",
+        "$4♫ ...I'll leave my heart with your air. So let me fly with you...",
+        "$4♫ ...Will you be forever with me?... (He keeps singing 'Blue' by Yung Kai)"
       ]
     },
     {
@@ -166,70 +166,70 @@
     {
       "key": "Indoor_Night_2",
       "lines": [
-        "$1...when you said Tulips. I knew that you're mine...",
-        "$3...When I caught you there, crying in the night...",
-        "$1...Wearing my jacket, wearing that smile...",
-        "$6...I knew that I'd found you...",
-        "$1...Were you unawares? Did it catch you out?...",
-        "$1...Or did it break you in right from the start?...",
-        "$1...This is pure as fire, this is pure as snow...",
-        "$3...I knew that I'd found you...",
-        "$1...This could be an opportunity...",
-        "$1...If you promise to let it grow...",
+        "$1♫ ...when you said Tulips. I knew that you're mine...",
+        "$3♫ ...When I caught you there, crying in the night...",
+        "$1♫ ...Wearing my jacket, wearing that smile...",
+        "$6♫ ...I knew that I'd found you...",
+        "$1♫ ...Were you unawares? Did it catch you out?...",
+        "$1♫ ...Or did it break you in right from the start?...",
+        "$1♫ ...This is pure as fire, this is pure as snow...",
+        "$3♫ ...I knew that I'd found you...",
+        "$1♫ ...This could be an opportunity...",
+        "$1♫ ...If you promise to let it grow...",
         "$3This... was the song you reminded me of when you gifted me Tulips. A song by Bloc Party that reminds me of you. Tulips...",
-        "$3'Cause you're the one I love!"
+        "$3♫ 'Cause you're the one I love!"
       ]
     },
     {
       "key": "Indoor_Night_3",
       "lines": [
-        "$1...Boys workin' on empty... Is that the kinda way to face the burning heat?...",
-        "$3...I just think about my baby. I'm so full of love I could barely eat...",
-        "$3...There's nothing sweeter than my baby. I'd never want once from the cherry tree",
-        "$3...Cause my baby's sweet as can be...",
-        "$4...She'd give me toothaches just from kissin' me...",
-        "$0...When... my... time comes around...",
-        "$1...Lay me gently in the cold dark earth...",
-        "$1...No grave... can hold my body down...",
-        "$3...I'll crawl home to her...",
+        "$1♫ ...Boys workin' on empty... Is that the kinda way to face the burning heat?...",
+        "$3♫ ...I just think about my baby. I'm so full of love I could barely eat...",
+        "$3♫ ...There's nothing sweeter than my baby. I'd never want once from the cherry tree",
+        "$3♫ ...Cause my baby's sweet as can be...",
+        "$4♫ ...She'd give me toothaches just from kissin' me...",
+        "$0♫ ...When... my... time comes around...",
+        "$1♫ ...Lay me gently in the cold dark earth...",
+        "$1♫ ...No grave... can hold my body down...",
+        "$3♫ ...I'll crawl home to her...",
         "(He kisses {{playerName}}'s cheek and keeps singing 'Work Song' by Hozier)"
       ]
     },
     {
       "key": "Indoor_Night_4",
       "lines": [
-        "...When I was young, before we begun...",
-        "$1...I never thought we all had someone...",
-        "$1...I took your breath but you took the rest...",
-        "$3...I promised you always... a place on my chest...",
-        "...There might come a day...",
-        "$2...When you feel that I'm not who I was...",
-        "$4...You might find a better one... and end it for us...",
-        "...So I wrote... our... days on our... kitchen table...",
-        "$6...If you ever forget... that you love me...",
+        "♫ ...When I was young, before we begun...",
+        "$1♫ ...I never thought we all had someone...",
+        "$1♫ ...I took your breath but you took the rest...",
+        "$3♫ ...I promised you always... a place on my chest...",
+        "♫ ...There might come a day...",
+        "$2♫ ...When you feel that I'm not who I was...",
+        "$4♫ ...You might find a better one... and end it for us...",
+        "♫ ...So I wrote... our... days on our... kitchen table...",
+        "$6♫ ...If you ever forget... that you love me...",
         "$4(He avoids your gaze continues singing 'If you ever forget that you love me' by Isak Danielson)"
       ]
     },
     {
       "key": "Outdoor_3",
       "lines": [
-        "$1...I had a thought, dear. However scary. About that night, the bugs and the dirt...",
-        "$2...Why were you digging? What did you bury. Before those hands pulled me, From the earth?...",
-        "$1...I will not ask you where you came from. I will not ask you, neither should you...",
+        "$1♫ ...I had a thought, dear. However scary. About that night, the bugs and the dirt...",
+        "$2♫ ...Why were you digging? What did you bury. Before those hands pulled me, From the earth?...",
+        "$1♫ ...I will not ask you where you came from. I will not ask you, neither should you...",
         "$3Is it silly to say you've turned me into a whimsical man? This life is surreal to me. I find it so... peaceful and free'ing... I find myself drawn to things I would never have dreamed of since you've come to Stardew Valley.",
         "$1You've brought song into my life {{playerName}}",
         "And so I will sing those songs for you. I heard one of your favorites was 'Like real people do' by Hozier, and so...",
-        "$3...Honey just put your sweet lips on my lips. We should just kiss like real people do..."
+        "$3♫ ...Honey just put your sweet lips on my lips. We should just kiss like real people do..."
       ]
     },
     {
       "key": "Outdoor_4",
       "lines": [
-        "$1...I wanna get to Heaven. Baby, tell me what to do...",
-        "...I'm scared this is ending. Expose the lies from the truth...",
-        "$2...Will I ever get to Heaven? I'd go through Hell for you...",
-        "$6...Can we keep on transcending? Or maybe I'm just meant to lose...",
-        "$4...Maybe I'm just meant to lose you... (He avoids your gaze as he reflects on the bittersweet lyrics by David Kushner's \"I wanna get to heaven\")"
+        "$1♫ ...I wanna get to Heaven. Baby, tell me what to do...",
+        "♫ ...I'm scared this is ending. Expose the lies from the truth...",
+        "$2♫ ...Will I ever get to Heaven? I'd go through Hell for you...",
+        "$6♫ ...Can we keep on transcending? Or maybe I'm just meant to lose...",
+        "$4♫ ...Maybe I'm just meant to lose you... (He avoids your gaze as he reflects on the bittersweet lyrics by David Kushner's \"I wanna get to heaven\")"
       ]
     },
     {

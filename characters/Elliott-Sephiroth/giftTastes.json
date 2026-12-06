@@ -48,14 +48,17 @@
       "394",
       "24",
       "109",
-      "172"
+      "172",
+      "814"
     ],
     "hates": [
       "168",
       "169",
       "909",
       "910",
-      "818"
+      "818",
+      "797",
+      "715"
     ],
     "neutral": [
       "universal_neutral"
@@ -68,13 +71,13 @@
       "text": "Void Essence... I used to use power like this to bring down empires. To hold it here... it is a jarring juxtaposition. Thank you."
     },
     {
-      "item": "72",
-      "face": "$8",
-      "text": "This light... glows exactly like Holy materia... A beautiful relic of a bygone time... I will guard it with my life."
+      "item": "797",
+      "face": "$5",
+      "text": "This light... shines like Holy materia... A beautiful relic of a bygone time... Reminds me of a memory I'd rather forget..."
     },
     {
       "item": "109",
-      "face": "$7",
+      "face": "$2",
       "text": "This... reminds me of... less joyful moments of my life that I'd rather not revist"
     },
     {
@@ -84,7 +87,7 @@
     },
     {
       "item": "172",
-      "face": "$5",
+      "face": "$7",
       "text": "Urgh... propaganda"
     },
     {
@@ -99,13 +102,13 @@
     },
     {
       "item": "578",
-      "face": "$1",
-      "text": "Reminds me of a place I spend much of my life encased- surrounded by... It was so... peaceful"
+      "face": "$6",
+      "text": "Reminds me of a place I spend much of my life encased-err surrounded by... It was so... peaceful"
     },
     {
       "item": "591",
       "face": "$4",
-      "text": "A tulip? Huh... It's actually kind of beautiful. It reminds me of a song... about a freezing night in the city where two people share a jacket to keep warm... About drying your tears and building something real. Thank you... Let's let this be... our opportunity."
+      "text": "A tulip? Huh... It's actually kind of beautiful. It reminds me of a song... about a freezing night in the city where two people share a jacket to keep warm... About drying your tears and building something real. Thank you..."
     },
     {
       "item": "637",
@@ -115,7 +118,7 @@
     {
       "item": "771",
       "face": "$6",
-      "text": "fibers are... "
+      "text": "I suppose this reminds me of simpler times... weeds are... pretty useful honestly"
     },
     {
       "item": "773",
@@ -125,7 +128,7 @@
     {
       "item": "818",
       "face": "$8",
-      "text": "...looks like shit"
+      "text": "...looks like-You know EXACTLY what it looks like!"
     },
     {
       "item": "340",
@@ -145,7 +148,7 @@
     {
       "item": "814",
       "face": "$0",
-      "text": "Squid ink... Dark and potent. Not something I would normally keep on hand, yet intriguing nonetheless."
+      "text": "Squid ink... Dark and potent. Not something I would normally keep on hand, yet intriguing nonetheless... in another lifetime maybe..."
     },
     {
       "item": "614",
@@ -160,7 +163,77 @@
     {
       "item": "60",
       "face": "$1",
-      "text": "(He smirks) {{playerName}}, see something you like perhaps?"
+      "text": "(He smirks) {{playerName}}, see something you like, perhaps?"
+    },
+    {
+      "item": "169",
+      "face": "$7",
+      "text": "A stick? ... REALLY now?"
+    },
+    {
+      "item": "168",
+      "face": "$7",
+      "text": "Are you 'trying' REALLY HARD to tell me something!?"
+    },
+    {
+      "item": "910",
+      "face": "$0",
+      "text": "All that effort? ...why would you even make this?"
+    },
+    {
+      "item": "24",
+      "face": "$0",
+      "text": "Can't say it's my favourite vegetable, maybe it's the leaves that are reminding me of someone I would rather forget having met?"
+    },
+    {
+      "item": "394",
+      "face": "$8",
+      "text": "... you know I live near the beach right?"
+    },
+    {
+      "item": "84",
+      "face": "$0",
+      "text": "A frozen tear... how quaint... I wonder the story it could tell, if it could in fact... speak..."
+    },
+    {
+      "item": "336",
+      "face": "$0",
+      "text": "Can't say I'm impressed by it's value... more by the fact that you went that deep in the mines to find enough of it to make this... thank you"
+    },
+    {
+      "item": "335",
+      "face": "$1",
+      "text": "heheh, do you thing it would be vain to say I like the colour?"
+    },
+    {
+      "item": "72",
+      "face": "$8",
+      "text": "Diamonds are rare. Just how many hours have you spent in those mines!?"
+    },
+    {
+      "item": "20",
+      "face": "$0",
+      "text": "hmmmm... George might find better use for this than I"
+    },
+    {
+      "item": "18",
+      "face": "$0",
+      "text": "Bright... like the sun... as nice as this is. I feel like the blonde girl in the village will appreciate this more"
+    },
+    {
+      "item": "715",
+      "face": "$0",
+      "text": "Something rich people enjoy... Can't say I care much for either"
+    },
+    {
+      "item": "74",
+      "face": "$3",
+      "text": "Interesting... gift it to Haley next time "
+    },
+    {
+      "item": "446",
+      "face": "$1",
+      "text": "Wow, what an... 'interesting' thing... is it a clump of hair? or an actual foot? strange... gift this to Penny next time."
     }
   ]
 }

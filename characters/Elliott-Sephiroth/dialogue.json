@@ -13,7 +13,7 @@
       "lines": [
         "Hi... You are the newcomer tending the old farmstead, correct? I am... Sephiroth.",
         "$2I... arrived in this valley quite a while back, and I am... still adjusting to a place where people greet... strangers without suspicion or fear.",
-        "$0Pay me no mind—I...  have no intention of disturbing the peace here. Just... this... familiarity amongst strangers is... jarring to me."
+        "$5Pay me no mind—I...  have no intention of disturbing the peace here. Just... this... familiarity amongst strangers is... jarring to me."
       ]
     },
     {
@@ -158,7 +158,7 @@
       "key": "Fri",
       "lines": [
         "The villagers invited me to the saloon. They want to play billiards. ",
-        "$1I asked if the loser must forfeit their soul to the Lifestream. ",
+        "$5I asked if the loser must forfeit their soul to the Lifestream. ",
         "$8Robin laughed and said it just costs a starfruit wine... What even is starfruit wine?"
       ]
     },
@@ -166,7 +166,7 @@
       "key": "Fri2",
       "lines": [
         "You spent time at the saloon. A crowded room is an ideal place to exchange secrets... ",
-        "$1Not that I noticed..."
+        "$2Not that I noticed..."
       ]
     },
     {
@@ -557,14 +557,14 @@
       "key": "Mon3",
       "lines": [
         "Another week begins in Pelican Town. Back where I came from, Mondays simply meant new orders and fresh deployments.",
-        "Here, the villagers begin their week by sweeping porches and trading seeds. It is a quiet rhythm, {{playerName}}... and one I find myself wishing I had known far sooner."
+        "$5Here, the villagers begin their week by sweeping porches and trading seeds. It is a quiet rhythm, {{playerName}}... and one I find myself wishing I had known far sooner."
       ]
     },
     {
       "key": "Mon5",
       "lines": [
         "I spent the morning walking near the river before the town woke.",
-        "For much of my life, I allowed other voices—and my own pride—to dictate who I was. Once the noise finally stopped, I realized how little I truly knew about simply living as a decent man.",
+        "$5For much of my life, I allowed other voices—and my own pride—to dictate who I was. Once the noise finally stopped, I realized how little I truly knew about simply living as a decent man.",
         "$1Thank you for speaking with me as an equal, {{playerName}}. It helps more than you know."
       ]
     },
@@ -572,7 +572,7 @@
       "key": "Mon7",
       "lines": [
         "$1Hey, {{playerName}}. I was just thinking about how strangely things turn out.",
-        "$0When I first awoke in this valley, I expected exile—or worse. Instead, I found a quiet corner of the world where a man is judged by his deeds today rather than his ghosts.",
+        "$1When I first awoke in this valley, I expected exile—or worse. Instead, I found a quiet corner of the world where a man is judged by his deeds today rather than his ghosts.",
         "$3Seeing you at the start of the week has quietly become something I look forward to."
       ]
     },
@@ -596,8 +596,8 @@
       "key": "Tue1",
       "lines": [
         "I passed Caroline and Jodi near the square earlier—both stopped to ask how I was settling in.",
-        "Where I come from, people either kept a fearful distance or approached only when they wanted something.",
-        "It is... disorienting to be greeted with nothing more than ordinary kindness."
+        "$2Where I come from, people either kept a fearful distance or approached only when they wanted something.",
+        "$5It is... disorienting to be greeted with nothing more than ordinary kindness."
       ]
     },
     {
@@ -692,7 +692,7 @@
       "lines": [
         "$1Good afternoon. You have been keeping a steady pace on that farm of yours.",
         "$1I am still unused to a place where days pass without alarms or crisis reports. Even the air here feels unhurried.",
-        "Carry on, {{playerName}}—I will not hold you up."
+        "$5Carry on, {{playerName}}—I will not hold you up."
       ]
     },
     {
@@ -739,7 +739,7 @@
       "lines": [
         "The townsfolk seem noticeably lighter in spirit as the week draws to a close.",
         "$2Back where I came from, the end of a week meant little —duty did not pause for the calendar.",
-        "It is unusual watching people gather simply to share a meal and laughter."
+        "$0It is unusual watching people gather simply to share a meal and laughter."
       ]
     },
     {
